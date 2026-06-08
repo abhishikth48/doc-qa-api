@@ -10,7 +10,8 @@ class Settings(BaseSettings):
     faiss_dir: str = "faiss_indexes"
 
     model_config = SettingsConfigDict(
-        env_file = ".env"
+        env_file = ".env",
+        extra = "ignore"
     )
 
 settings = Settings()
