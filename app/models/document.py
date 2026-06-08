@@ -6,7 +6,7 @@ class Document(Base):
     __tablename__ = "documents"
 
     id = Column(Integer, primary_key=True, index=True)
-    filaname = Column(String, nullable=False)
+    filename = Column(String, nullable=False)
     filepath = Column(String, nullable=False)
     chunk_count = Column(Integer, default=0)
     faiss_indexes_path = Column(String, nullable=True)
