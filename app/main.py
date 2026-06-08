@@ -3,6 +3,7 @@ from app.db.database import engine, Base
 
 from app.config import settings
 from app.api.endpoints import documents
+from app.api.endpoints import query
 from app.models.document import Document
 import os
 os.makedirs(settings.upload_dir, exist_ok=True)
@@ -21,6 +22,12 @@ app.include_router(
     documents.router,
     prefix="/documents",
     tags=["documents"]
+)
+
+app.include_router(
+    query.router,
+    prefix="/query",
+    tags=["query"]
 )
 
 @app.get("/health")
